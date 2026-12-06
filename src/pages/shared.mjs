@@ -42,7 +42,7 @@ export function toolPage({ slug, title, description, h1, lead, tool, steps, exam
 </div></section>
 <div class="tool-app" data-app hidden></div>
 <section class="tool-steps"><ol>${steps.map((s, i) => `<li><span class="n">${i + 1}</span><p>${s}</p></li>`).join('')}</ol></section>
-${example ? `<div class="sec-line"><section class="worked${example.wide ? ' wide' : ''}"><h2>${example.title}</h2>${example.body}</section></div>` : ''}
+${example ? `<div class="sec-line"><section class="worked${example.wide ? ' wide' : ''}"><h2>${example.title}</h2>${example.figure ? `<div class="wk-grid"><div class="wk-text">${example.body}</div>${example.figure}</div>` : example.body}</section></div>` : ''}
 <section class="sec sec-article"><div class="article">${article(p)}</div></section>
 ${faqBlock(faqs, 'faq')}
 ${moreTools(p, slug)}

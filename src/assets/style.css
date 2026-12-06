@@ -444,3 +444,8 @@ h1 { font-family: var(--font-tight); font-weight: 600; font-size: 36px; line-hei
 .ws-setup { font-size: 13px; color: var(--gray-3); margin-top: 14px; }
 .ws-setup a { color: var(--blue-d); text-decoration: underline; }
 .brand-logo { height: 26px; width: auto; vertical-align: middle; margin-right: 8px; }
+.wk-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+.wk-fig { margin: 0; }
+.wk-fig svg { width: 100%; height: auto; display: block; }
+.wk-fig figcaption { font-size: 13px; color: var(--muted, #64748b); margin-top: 8px; text-align: center; }
+@media (min-width: 768px) { .wk-grid { grid-template-columns: 1fr 1fr; } }
