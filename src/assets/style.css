@@ -223,9 +223,9 @@ h1 { font-family: var(--font-tight); font-weight: 600; font-size: 36px; line-hei
 .site-footer { border-top: 1px solid var(--line); padding: 0; }
 .f-inner { padding-top: 48px; }
 @media (min-width: 768px) { .f-inner { padding-top: 56px; } }
-.f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+.f-grid { display: grid; grid-template-columns: 1fr; gap: 32px 24px; }
 .f-brand { grid-column: 1 / -1; }
-@media (min-width: 768px) { .f-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 768px) { .f-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1024px) { .f-grid { grid-template-columns: 320px repeat(5, 1fr); gap: 24px 0; } .f-brand { grid-column: auto; } }
 .f-brand p { font-size: 14px; line-height: 1.6; color: var(--gray-3); margin-top: 20px; max-width: 290px; }
 .site-footer h3 { font-size: 14px; font-weight: 600; color: var(--ink); }

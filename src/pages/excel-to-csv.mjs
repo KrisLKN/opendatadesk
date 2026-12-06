@@ -47,6 +47,12 @@ export default toolPage({
 <p>Les fichiers CSV de ce convertisseur sont en UTF-8. Certaines anciennes versions de tableurs ne détectent l’UTF-8 que si le fichier commence par une marque d’ordre des octets : activez « Ajouter le BOM » si les lettres accentuées apparaissent brouillées quand vous rouvrez le fichier.</p>
 <h2>Convertir un CSV en Excel sans perdre les zéros en tête</h2>
 <p>En mode CSV → Excel, toute valeur qui ressemble à un code — un nombre avec des zéros en tête ou de plus de 15 chiffres — est enregistrée comme texte dans le fichier .xlsx : codes postaux, identifiants et numéros de téléphone sont préservés. Pour simplement lire un CSV, la <a href="${p}tools/csv-viewer/">visionneuse CSV</a> est plus rapide.</p>
+<h3>Vérifier le résultat avant de l’envoyer</h3>
+<ul>
+<li>Comparez le nombre de lignes affiché pour chaque feuille avec celui du classeur d’origine.</li>
+<li>Regardez l’aperçu : les montants, les dates et les codes doivent avoir l’allure attendue par le logiciel qui les recevra.</li>
+<li>Ouvrez le CSV dans la <a href="${p}tools/csv-viewer/">visionneuse CSV</a> pour vérifier les colonnes sans risque de reformatage.</li>
+</ul>
 `,
   faqs: [
     ['La conversion en CSV conserve-t-elle toutes les feuilles ?', 'Un CSV ne peut contenir qu’une seule feuille : chaque feuille est donc téléchargée dans son propre fichier CSV.'],

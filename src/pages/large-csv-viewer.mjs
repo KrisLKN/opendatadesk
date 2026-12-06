@@ -49,6 +49,23 @@ export default toolPage({
 <p>Si vous devez transmettre un énorme CSV à un outil qui accepte moins de lignes, le <a href="${p}tools/csv-cleaner/#split">découpeur de CSV</a> le coupe en fichiers de la taille de votre choix, chacun avec sa ligne d’en-tête.</p>
 <h2>Ouvrir un énorme CSV sans navigateur</h2>
 <p>Si vous êtes à l’aise avec un terminal, <code>head</code>, <code>tail</code> et <code>wc -l</code> donnent un aperçu rapide de n’importe quel fichier. Des bases de données comme SQLite ou DuckDB peuvent interroger directement un gros CSV. Pour tous les autres, cette page offre le même aperçu rapide, sans rien installer.</p>
+<ul>
+<li><code>head -n 50 fichier.csv</code> : affiche les 50 premières lignes, en-tête compris.</li>
+<li><code>tail -n 20 fichier.csv</code> : affiche les dernières lignes, utile pour vérifier qu’un export n’a pas été coupé.</li>
+<li><code>wc -l fichier.csv</code> : compte les lignes de texte (attention aux retours à la ligne entre guillemets).</li>
+<li><code>grep "FR75" fichier.csv &gt; extrait.csv</code> : garde seulement les lignes qui contiennent un texte.</li>
+</ul>
+<h2>Bonnes pratiques avec les très gros exports</h2>
+<p>Quelques habitudes évitent la plupart des problèmes quand on manipule des fichiers de plusieurs gigaoctets.</p>
+<ul>
+<li><strong>Vérifiez la fin du fichier.</strong> Un export interrompu se termine souvent au milieu d’une ligne : allez à la dernière page et contrôlez que la dernière ligne est complète.</li>
+<li><strong>Comparez le nombre de lignes.</strong> Le logiciel source indique généralement combien d’enregistrements il a exportés ; le compteur de cette visionneuse doit donner le même chiffre.</li>
+<li><strong>Cherchez avant de découper.</strong> Plutôt que d’ouvrir tout le fichier, cherchez le client, la date ou la référence qui vous intéresse et téléchargez uniquement ces lignes.</li>
+<li><strong>Gardez l’original intact.</strong> Travaillez sur des extraits ; le fichier source reste votre référence en cas de doute.</li>
+<li><strong>Résumez plutôt que de lire.</strong> Pour obtenir des totaux, des moyennes ou des tendances, déposez un extrait dans l’<a href="${p}workspace/">espace de travail</a>, qui calcule le profil de chaque colonne.</li>
+</ul>
+<h3>Et si le fichier est compressé ?</h3>
+<p>Les exports volumineux arrivent souvent en .zip ou .gz. Décompressez-les d’abord avec l’outil de votre système (clic droit → Extraire), puis déposez le fichier .csv obtenu. La lecture par morceaux ne fonctionne que sur un fichier texte non compressé.</p>
 `,
   faqs: [
     ['Quelle taille de fichier CSV puis-je ouvrir ?', 'Il n’y a pas de limite fixe : le fichier est lu par morceaux, donc les fichiers de plusieurs gigaoctets fonctionnent. Le comptage des lignes prend plus de temps pour les gros fichiers.'],
