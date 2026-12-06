@@ -281,6 +281,7 @@ h1 { font-family: var(--font-tight); font-weight: 600; font-size: 36px; line-hei
 .worked { max-width: 672px; margin: 0 auto; padding: 56px 0; }
 .worked > * { padding-left: 16px; padding-right: 16px; }
 @media (min-width: 768px) { .worked > * { padding-left: 32px; padding-right: 32px; } }
+.worked.wide { max-width: 768px; padding: 48px 0; }
 .worked-in { max-width: 672px; margin: 0 auto; padding: 0 16px; }
 .worked h2 { font-family: var(--font-tight); font-weight: 600; font-size: 24px; letter-spacing: -0.03em; line-height: 1.33; }
 .worked p { font-size: 15px; line-height: 1.73; color: var(--gray-1); margin-top: 18px; }

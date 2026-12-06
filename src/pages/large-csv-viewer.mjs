@@ -21,6 +21,7 @@ export default toolPage({
     body: `<p>Un responsable logistique reçoit chaque mois l’export complet des expéditions de son transporteur : un CSV de 3 Go et plus de 18 millions de lignes. Son tableur s’arrête à environ un million de lignes et l’ordinateur se fige dès qu’il essaie de l’ouvrir en entier.</p>
 <p>Il dépose le fichier dans la visionneuse de gros CSV. Le comptage des lignes prend un peu moins d’une minute, puis les premières lignes s’affichent instantanément. Il choisit la colonne du numéro de suivi, tape la référence d’un colis réclamé par un client et lance la recherche, qui parcourt tout le fichier sans jamais le charger d’un bloc.</p>
 <p>Les douze lignes trouvées s’affichent avec leur numéro de ligne réel. Il les télécharge dans un petit CSV, qu’il ouvre ensuite dans l’espace de travail pour résumer les délais de livraison. Le fichier d’origine n’a jamais quitté son disque.</p>`,
+    wide: true,
   },
   article: (p) => `
 <p class="intro">Une visionneuse de gros CSV ouvre des fichiers trop volumineux pour un tableur, en lisant le fichier par petits morceaux plutôt qu’en entier. Déposez un fichier ci-dessus : le nombre de lignes s’affiche après un seul passage et vous pouvez parcourir, sauter et chercher dans tout le fichier sans rien envoyer.</p>
