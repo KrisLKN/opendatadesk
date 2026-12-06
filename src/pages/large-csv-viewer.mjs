@@ -1,0 +1,62 @@
+import { SITE } from '../layout.mjs';
+import { toolPage } from './shared.mjs';
+
+export default toolPage({
+  slug: 'large-csv-viewer',
+  title: `Visionneuse de gros CSV — ouvrir d’énormes fichiers CSV dans le navigateur | ${SITE}`,
+  description: 'Ouvrez des fichiers CSV trop gros pour Excel. Lecture par morceaux depuis le disque : parcourez des millions de lignes, allez à n’importe quelle ligne, cherchez dans tout le fichier. Gratuit, open source, rien n’est envoyé.',
+  h1: 'Visionneuse de gros CSV — ouvrez<br>d’énormes CSV dans le navigateur',
+  lead: 'Pour les CSV trop gros pour un tableur ou une visionneuse classique. Le fichier est lu depuis votre disque par morceaux au lieu d’être chargé en mémoire : parcourez des millions de lignes, allez directement à une ligne et cherchez dans tout le fichier. Rien n’est envoyé.',
+  scripts: ['assets/js/large-csv-viewer.js'],
+  tool: () => `<label class="dropzone dz-large" data-drop="drop"><input type="file" accept=".csv,.tsv,.txt" hidden>
+    <span class="dz-main small"><span class="dz-link">Choisir un gros CSV</span> ou le glisser-déposer ici</span>
+    <span class="dz-sub small">.csv, .tsv ou .txt · aucune limite de taille · lu par morceaux sur votre appareil</span></label>`,
+  steps: [
+    'Déposez un fichier .csv, .tsv ou .txt de n’importe quelle taille. Un premier passage compte les lignes et note où commence chaque millième ligne ; une barre de progression indique l’avancement.',
+    'Parcourez les lignes ou allez directement à un numéro de ligne. Seules les 100 lignes affichées sont lues dans le fichier.',
+    'Cherchez un mot ou une valeur dans toutes les lignes ou dans une seule colonne, puis téléchargez les lignes trouvées dans un nouveau CSV plus petit.',
+  ],
+  example: {
+    title: 'Exemple concret : retrouver une commande<br>dans un export de 3 Go',
+    body: `<p>Un responsable logistique reçoit chaque mois l’export complet des expéditions de son transporteur : un CSV de 3 Go et plus de 18 millions de lignes. Son tableur s’arrête à environ un million de lignes et l’ordinateur se fige dès qu’il essaie de l’ouvrir en entier.</p>
+<p>Il dépose le fichier dans la visionneuse de gros CSV. Le comptage des lignes prend un peu moins d’une minute, puis les premières lignes s’affichent instantanément. Il choisit la colonne du numéro de suivi, tape la référence d’un colis réclamé par un client et lance la recherche, qui parcourt tout le fichier sans jamais le charger d’un bloc.</p>
+<p>Les douze lignes trouvées s’affichent avec leur numéro de ligne réel. Il les télécharge dans un petit CSV, qu’il ouvre ensuite dans l’espace de travail pour résumer les délais de livraison. Le fichier d’origine n’a jamais quitté son disque.</p>`,
+  },
+  article: (p) => `
+<p class="intro">Une visionneuse de gros CSV ouvre des fichiers trop volumineux pour un tableur, en lisant le fichier par petits morceaux plutôt qu’en entier. Déposez un fichier ci-dessus : le nombre de lignes s’affiche après un seul passage et vous pouvez parcourir, sauter et chercher dans tout le fichier sans rien envoyer.</p>
+<h2>Pourquoi les gros fichiers CSV font planter tableurs et visionneuses ordinaires</h2>
+<p>La plupart des outils ouvrent un fichier en le chargeant entièrement en mémoire et en construisant une grille de toutes les cellules. Cela fonctionne pour quelques mégaoctets, mais un export de 2 Go contenant des dizaines de millions de cellules peut demander plusieurs fois sa taille en mémoire : l’onglet ou le programme se fige ou plante. Les tableurs de bureau s’arrêtent aussi vers un million de lignes et ignorent discrètement le reste.</p>
+<div class="table-card"><div class="tc-cap">Limites courantes à l’ouverture d’un gros CSV</div>
+<table><thead><tr><th>Outil</th><th>Limite habituelle</th><th>Ce qui se passe au-delà</th></tr></thead><tbody>
+<tr><td>Tableur de bureau</td><td>1 048 576 lignes</td><td>Les lignes suivantes ne sont pas chargées</td></tr>
+<tr><td>Tableur en ligne</td><td>Nombre fixe de cellules par fichier</td><td>L’import est refusé ou tronqué</td></tr>
+<tr><td>Visionneuse CSV classique</td><td>Mémoire de l’onglet</td><td>L’onglet ralentit puis plante</td></tr>
+<tr><td>Cette visionneuse</td><td>Aucune limite fixe</td><td>Le comptage initial prend simplement plus de temps</td></tr>
+</tbody></table></div>
+<h2>Comment cette visionneuse ouvre un fichier de n’importe quelle taille</h2>
+<p>Au lieu de charger tout le fichier, elle le lit depuis votre disque par tranches de quelques mégaoctets. Au premier passage, elle se contente de compter les lignes et de mémoriser où commence chaque millième ligne. Quand vous allez à la ligne 4 200 000, elle se place directement à la position enregistrée la plus proche et ne lit que les quelques centaines de lignes suivantes. La mémoire utilisée reste faible, quelle que soit la taille du fichier.</p>
+<ul>
+<li>Les champs entre guillemets qui contiennent des virgules ou des retours à la ligne sont correctement gérés pendant le comptage : les numéros de ligne correspondent à de vrais enregistrements, pas à des lignes de texte.</li>
+<li>Le séparateur (virgule, point-virgule, tabulation ou barre verticale) est détecté à partir des premières lignes.</li>
+<li>Tout se passe en local : la page n’envoie jamais votre fichier nulle part.</li>
+</ul>
+<h2>Ce que vous pouvez faire avec un gros CSV ici</h2>
+<p>Lire l’en-tête et les premières lignes instantanément, parcourir le fichier 100 lignes à la fois, aller à n’importe quel numéro de ligne et chercher du texte dans tout le fichier — ou dans une seule colonne. Les lignes trouvées peuvent être téléchargées dans un nouveau CSV, ce qui est souvent le moyen le plus rapide de réduire un énorme export à la partie qui vous intéresse.</p>
+<h3>Ce qu’elle ne fait volontairement pas</h3>
+<p>Elle ne trie pas tout le fichier et ne modifie pas les cellules : ces deux opérations exigeraient de garder toutes les lignes en mémoire, ce que cette visionneuse évite justement. Pour trier et filtrer un extrait plus petit, téléchargez les résultats et ouvrez-les dans la <a href="${p}tools/csv-viewer/">visionneuse CSV</a>.</p>
+<h3>Découper un gros fichier en plusieurs parties</h3>
+<p>Si vous devez transmettre un énorme CSV à un outil qui accepte moins de lignes, le <a href="${p}tools/csv-cleaner/#split">découpeur de CSV</a> le coupe en fichiers de la taille de votre choix, chacun avec sa ligne d’en-tête.</p>
+<h2>Ouvrir un énorme CSV sans navigateur</h2>
+<p>Si vous êtes à l’aise avec un terminal, <code>head</code>, <code>tail</code> et <code>wc -l</code> donnent un aperçu rapide de n’importe quel fichier. Des bases de données comme SQLite ou DuckDB peuvent interroger directement un gros CSV. Pour tous les autres, cette page offre le même aperçu rapide, sans rien installer.</p>
+`,
+  faqs: [
+    ['Quelle taille de fichier CSV puis-je ouvrir ?', 'Il n’y a pas de limite fixe : le fichier est lu par morceaux, donc les fichiers de plusieurs gigaoctets fonctionnent. Le comptage des lignes prend plus de temps pour les gros fichiers.'],
+    ['Peut-elle ouvrir un CSV de plus de 1 048 576 lignes ?', 'Oui. Des millions de lignes ne posent aucun problème, car seules les lignes affichées sont gardées en mémoire.'],
+    ['Mon fichier est-il envoyé à un serveur ?', 'Non. Il est lu depuis votre disque par votre navigateur ; rien ne passe par le réseau.'],
+    ['Pourquoi mon tableur dit-il que le fichier n’a pas été chargé entièrement ?', 'Les tableurs s’arrêtent vers un million de lignes. Cette visionneuse n’a pas cette limite.'],
+    ['La visionneuse gère-t-elle les retours à la ligne dans les champs entre guillemets ?', 'Oui. Les guillemets sont suivis pendant le comptage, donc un retour à la ligne dans une valeur entre guillemets ne crée pas de nouvelle ligne.'],
+    ['Quels séparateurs et encodages fonctionnent ?', 'Virgule, point-virgule, tabulation et barre verticale, en UTF-8 (avec ou sans marque d’ordre des octets).'],
+    ['Pourquoi les numéros de ligne diffèrent-ils de ceux de mon éditeur de texte ?', 'Les numéros comptent des enregistrements. Un enregistrement avec un retour à la ligne entre guillemets occupe deux lignes de texte mais une seule ligne de données.'],
+    ['Combien de résultats de recherche puis-je télécharger ?', 'Tous : les lignes trouvées sont rassemblées pendant le parcours du fichier et enregistrées dans un nouveau CSV.'],
+  ],
+});
