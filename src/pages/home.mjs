@@ -56,7 +56,7 @@ export default {
 <section class="hero">
   <div class="container hero-inner">
     <h1>Analysez vos données dans le navigateur.<br>Gratuit. Instantané. Ouvert.</h1>
-    <p class="lead">Déposez un fichier CSV ou Excel et obtenez un résumé complet en quelques secondes — sans inscription, gratuit pour toujours et open source. Votre navigateur calcule lui-même chaque nombre : rien n’est deviné ni envoyé, et les résultats deviennent un rapport propre à imprimer.</p>
+    <p class="lead">Déposez un CSV ou un Excel et obtenez un résumé complet en quelques secondes — gratuit, open source, sans inscription. Votre navigateur calcule chaque nombre, rien n’est envoyé, et le résultat devient un rapport à imprimer.</p>
     <label class="dropzone" data-home-drop>
       <input type="file" accept=".csv,.tsv,.txt,.json,.xlsx,.xls,.xlsm,.xlsb,.ods" hidden>
       <span class="dz-main"><span class="dz-link">Cliquez pour choisir</span> ou glissez-déposez</span>
@@ -99,7 +99,7 @@ export default {
         <h4 class="r-h">Visites par semaine</h4>
         <p class="r-sub">Croissance régulière sur le trimestre, avec la meilleure semaine en fin de période</p>
         ${chart()}
-        <blockquote class="finding"><span>Constat clé</span>Les visites ont progressé de 14,3 % sur les 30 derniers jours tandis que les pages par visite ont reculé à 8,4. Plus de pages vues avec un taux d’inscription stable : la croissance vient de nouveaux visiteurs — pas seulement de visiteurs existants qui naviguent davantage.</blockquote>
+        <blockquote class="finding"><span>Constat clé</span>Les visites ont progressé de 14,3 % sur 30 jours tandis que les pages par visite ont reculé à 8,4 : la croissance vient de nouveaux visiteurs, pas de visiteurs existants qui naviguent davantage.</blockquote>
         <h4 class="r-h">Performance hebdomadaire récente</h4>
         <table class="r-table"><thead><tr><th>Semaine</th><th>Visites</th><th>Pages vues</th><th>Évolution</th></tr></thead>
         <tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>
